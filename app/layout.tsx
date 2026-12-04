@@ -5,6 +5,7 @@ import { getSession } from '@/lib/auth';
 import { signOut } from './actions/auth';
 import { Icon } from '@/components/icons';
 import { EMOOD_URL } from '@/lib/format';
+import { MobileMenu } from '@/components/mobile-menu';
 
 export const metadata: Metadata = {
   title: { default: 'Acaiidemia — Aprender para generar impacto', template: '%s · Acaiidemia' },
@@ -28,7 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <span>Ac<b>aii</b>demia</span>
             </Link>
             <nav className="nav">
-              <Link href="/cursos">Cursos</Link>
+              <Link href="/cursos" className="hide-sm">Cursos</Link>
               <Link href="/especialistas" className="hide-sm">Especialistas</Link>
               <Link href="/caiipedia" className="hide-sm">Caiipedia</Link>
               {profile ? (
@@ -44,6 +45,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Link href="/registro" className="btn sm" style={{ color: 'var(--brand-ink)' }}>Crear cuenta</Link>
                 </>
               )}
+              <MobileMenu links={[
+                { href: '/', label: 'Inicio' },
+                { href: '/cursos', label: 'Cursos' },
+                { href: '/especialistas', label: 'Especialistas' },
+                { href: '/caiipedia', label: 'Caiipedia' },
+                ...(profile ? [{ href: '/mi-cuenta', label: 'Mis cursos' }] : []),
+                ...(profile && (profile.role === 'docente' || profile.role === 'admin') ? [{ href: '/docente', label: 'Mi panel' }] : []),
+                ...(profile?.role === 'admin' ? [{ href: '/admin', label: 'Admin' }] : []),
+              ]} />
             </nav>
           </div>
         </header>
