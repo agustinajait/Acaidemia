@@ -30,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav className="nav">
               <Link href="/cursos">Cursos</Link>
               <Link href="/especialistas" className="hide-sm">Especialistas</Link>
+              <Link href="/caiipedia" className="hide-sm">Caiipedia</Link>
               {profile ? (
                 <>
                   <Link href="/mi-cuenta">Mis cursos</Link>
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <ul>
                 <li><Link href="/cursos">Cursos</Link></li>
                 <li><Link href="/especialistas">Especialistas</Link></li>
+                <li><Link href="/caiipedia">Caiipedia: biblioteca</Link></li>
                 <li><Link href="/certificados">Verificar un certificado</Link></li>
                 <li><Link href="/mi-cuenta#docente">Quiero enseñar</Link></li>
                 <li><a href={EMOOD_URL} target="_blank" rel="noopener noreferrer">E‑Mood: emprendé con impacto</a></li>

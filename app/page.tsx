@@ -4,6 +4,7 @@ import { Icon, type IconName } from '@/components/icons';
 import { Spotlight } from '@/components/spotlight';
 import { publishedCourses, teacherName } from '@/lib/queries';
 import { EMOOD_URL } from '@/lib/format';
+import { getRecursos } from '@/lib/caiipedia';
 
 const FEATURES: { icon: IconName; title: string; text: string; cta: string; href: string }[] = [
   { icon: 'award', title: 'Certificado con QR', text: 'Cada certificado tiene un código único que cualquiera puede verificar online.', cta: 'Verificar uno', href: '/certificados' },
@@ -13,7 +14,8 @@ const FEATURES: { icon: IconName; title: string; text: string; cta: string; href
 ];
 
 export default async function Home() {
-  const courses = await publishedCourses({ limit: 6 });
+  const [courses, recursos] = await Promise.all([publishedCourses({ limit: 6 }), getRecursos()]);
+  const destacados = recursos.slice(0, 4);
   return (
     <>
       <section className="hero">
@@ -62,6 +64,29 @@ export default async function Home() {
           )}
         </div>
       </section>
+
+      {destacados.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="caiipedia-title">
+          <div className="container">
+            <div className="cp-home">
+              <div className="cp-home-copy">
+                <span className="badge brand">Biblioteca HUEHACI</span>
+                <h2 id="caiipedia-title">Caii<em>pedia</em></h2>
+                <p>Manuales, libros, catálogos y herramientas para acompañar el desarrollo humano, económico, cultural y la innovación en territorio.</p>
+                <Link href="/caiipedia" className="btn">Explorar la biblioteca <Icon name="arrow" size={16} /></Link>
+                <span className="small muted">{recursos.length} recursos disponibles</span>
+              </div>
+              <div className="cp-home-covers">
+                {destacados.map((r) => (
+                  <Link key={r.id} href={`/caiipedia/${r.id}`} className="cp-home-cover" title={r.title}>
+                    {r.cover ? <img src={r.cover} alt={r.title} loading="lazy" /> : <span>{r.title}</span>}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="emood-title">
         <div className="container">
