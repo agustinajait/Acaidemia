@@ -255,6 +255,21 @@ a.cp-eje:hover { background: var(--brand-soft); }
 .cp-file:hover { border-color: var(--brand-bright); box-shadow: 0 6px 18px rgba(91, 38, 120, .1); }
 .cp-file-ic { flex: none; width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--brand-ink); background: linear-gradient(135deg, var(--brand-bright), var(--brand)); }
 
+/* Caiipedia en el inicio */
+.cp-home { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; align-items: center; padding: 36px 40px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.cp-home-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.cp-home-copy h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0; letter-spacing: -.02em; }
+.cp-home-copy h2 em { font-style: normal; color: var(--brand-bright); }
+.cp-home-copy p { color: var(--muted); margin: 0 0 6px; max-width: 46ch; }
+.cp-home-covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.cp-home-cover { display: block; aspect-ratio: 1 / 1.414; border-radius: 10px; overflow: hidden; background: var(--surface-2); box-shadow: 0 10px 24px rgba(43, 41, 48, .16); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.cp-home-cover:nth-child(even) { transform: translateY(-14px); }
+.cp-home-cover:hover { transform: translateY(-20px) rotate(-1.5deg); }
+.cp-home-cover img { width: 100%; height: 100%; object-fit: cover; }
+.cp-home-cover span { display: grid; place-items: center; height: 100%; padding: 8px; font-size: .75rem; text-align: center; color: var(--muted); }
+@media (max-width: 860px) { .cp-home { grid-template-columns: 1fr; padding: 26px 20px; } .cp-home-covers { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .cp-home-cover { transition: none; } }
+
 /* Íconos */
 .inline-ic { display: inline-block; vertical-align: -3px; margin-left: 8px; color: var(--brand); }
 .brand-ic { color: var(--brand); flex: none; }
